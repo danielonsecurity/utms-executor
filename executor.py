@@ -184,6 +184,11 @@ class Executor:
                         command.append(formatted_part)
                 if command:
                     instance._run_command(command, as_shell=False, is_blocking=is_blocking)
+            elif action_type == "raw_payload_command":
+                command = rule.get("command", [])
+                if command and isinstance(command, list):
+                    full_command = command + [msg.payload.decode()]
+                    instance._run_command(full_command, as_shell=False, is_blocking=is_blocking)
 
         except json.JSONDecodeError:
             print(f"[!] Received malformed JSON: {msg.payload.decode()}")

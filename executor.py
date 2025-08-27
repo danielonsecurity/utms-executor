@@ -161,7 +161,11 @@ class Executor:
             if action_type == "passthrough_shell":
                 command = payload.get("command")
                 if command and isinstance(command, str):
-                    instance._run_command(command, as_shell=True, is_blocking=is_blocking)
+                    is_blocking_payload = payload.get("blocking", True)
+                    if not isinstance(is_blocking_payload, bool):
+                        print(f"[!] WARNING: 'blocking' key in payload is not a boolean. Defaulting to True.")
+                        is_blocking_payload = True
+                    instance._run_command(command, as_shell=True, is_blocking=is_blocking_payload)
 
             elif action_type == "json_payload_switch":
                 key_to_check = rule.get("payload_key")
